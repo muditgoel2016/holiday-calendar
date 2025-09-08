@@ -1,0 +1,132 @@
+.quarter-view {
+  width: 100%;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.07), 0 -2px 4px rgba(0,0,0,0.03);
+  border-top: 1px solid #e5e7eb;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.quarter-view__title {
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.quarter-view__months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+.quarter-view__month {
+  flex: 1;
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  border: 1px solid #e5e7eb;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.quarter-view__month-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 12px 0;
+}
+
+.quarter-view__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background: #e5e7eb;
+  padding: 2px;
+  border-radius: 8px;
+  grid-auto-rows: 1fr;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+  min-width: 0;
+}
+
+.quarter-view__weekday {
+  background: #f9fafb;
+  padding: 6px 2px;
+  text-align: center;
+  font-weight: 500;
+  font-size: 11px;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+
+.quarter-view__day {
+  background: white;
+  aspect-ratio: 1/1;
+  padding: 3px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.quarter-view__day--empty {
+  background: #f3f4f6;
+  opacity: 0.5;
+}
+
+.quarter-view__day--light-green {
+  background: #bbf7d0;
+}
+
+.quarter-view__day--dark-green {
+  background: #4ade80;
+}
+
+.quarter-view__day--today {
+  background: rgba(102, 126, 234, 0.15);
+  box-shadow: inset 0 0 0 2px #667eea;
+  font-weight: bold;
+}
+
+.quarter-view__day-number {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.quarter-view__holiday {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  padding: 1px 3px;
+  border-radius: 3px;
+  font-size: 8px;
+  font-weight: 500;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 2px rgba(220, 38, 38, 0.2);
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .quarter-view__months {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .quarter-view__month {
+    width: 100%;
+  }
+  
+  .quarter-view__day {
+    aspect-ratio: 1/1;
+  }
+}

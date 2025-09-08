@@ -1,0 +1,141 @@
+.calendar-container {
+  max-width: 90%;
+  width: 90%;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border-top: 1px solid #e5e7eb;
+  min-height: 700px;
+  padding-bottom: 20px;
+}
+
+.calendar-container__controls {
+  padding: 16px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.calendar-container__view-switcher {
+  display: flex;
+  background: #f3f4f6;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.calendar-container__view-btn {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.calendar-container__view-btn--active {
+  background: white;
+  color: #1a1a1a;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Right controls */
+.calendar-container__right-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.calendar-container__month-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.calendar-container__nav-btn {
+  width: 36px;
+  height: 36px;
+  border: 2px solid #e5e7eb;
+  background: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.calendar-container__nav-btn:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.calendar-container__current-period {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+  min-width: 150px;
+  text-align: center;
+}
+
+.calendar-container__today-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.calendar-container__today-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.calendar-container__content {
+  padding: 0;
+}
+
+.calendar-container__loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+  font-size: 18px;
+  color: #6b7280;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .calendar-container__controls {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .calendar-container__right-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .calendar-container__month-nav {
+    gap: 8px;
+  }
+  
+  .calendar-container__current-period {
+    min-width: 120px;
+    font-size: 16px;
+  }
+  
+  .calendar__quarter-row {
+    flex-direction: column;
+    gap: 32px;
+  }
+  
+  .calendar__month--small {
+    max-width: 100%;
+  }
+}

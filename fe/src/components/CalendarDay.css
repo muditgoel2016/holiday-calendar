@@ -1,0 +1,107 @@
+.calendar-day {
+  background: white;
+  min-height: 120px;
+  padding: 16px;
+  position: relative;
+  transition: all 0.2s;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Calendar day for quarterly view */
+.calendar__grid--small .calendar-day {
+  min-height: 70px;
+  padding: 8px;
+  font-size: 0.85rem;
+}
+
+.calendar__grid--small .calendar-day__number {
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+.calendar__grid--small .calendar-day__holiday-pill {
+  padding: 1px 4px;
+  font-size: 9px;
+  margin-top: 2px;
+}
+
+.calendar-day:hover {
+  z-index: 1;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.calendar-day--empty {
+  background: #f3f4f6;
+  opacity: 0.5;
+}
+
+.calendar-day--light-green {
+  background: #bbf7d0;
+}
+
+.calendar-day--dark-green {
+  background: #4ade80;
+}
+
+.calendar-day__number {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 4px;
+}
+
+.calendar-day--light-green .calendar-day__number,
+.calendar-day--dark-green .calendar-day__number {
+  color: #14532d;
+}
+
+.calendar-day__holiday-pill {
+  background: #dc2626;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  margin-top: 6px;
+  display: inline-block;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  max-width: 90%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .calendar-day {
+    min-height: 70px;
+    padding: 8px;
+  }
+  
+  .calendar-day__number {
+    font-size: 14px;
+  }
+  
+  .calendar-day__holiday-pill {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+  
+  /* Even smaller for mobile quarterly view */
+  .calendar__grid--small .calendar-day {
+    min-height: 40px;
+    padding: 4px;
+  }
+  
+  .calendar__grid--small .calendar-day__number {
+    font-size: 11px;
+    margin-bottom: 1px;
+  }
+  
+  .calendar__grid--small .calendar-day__holiday-pill {
+    padding: 1px 3px;
+    font-size: 8px;
+    margin-top: 1px;
+  }
+}
