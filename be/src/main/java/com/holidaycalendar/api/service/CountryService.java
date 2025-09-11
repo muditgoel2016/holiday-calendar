@@ -52,6 +52,7 @@ public class CountryService {
     
     private List<Country> getMockCountries() {
         List<Country> countries = new ArrayList<>();
+        countries.add(new Country("IN", "India"));
         countries.add(new Country("USA", "United States"));
         countries.add(new Country("UK", "United Kingdom"));
         countries.add(new Country("DE", "Germany"));
@@ -60,7 +61,6 @@ public class CountryService {
         countries.add(new Country("ES", "Spain"));
         countries.add(new Country("JP", "Japan"));
         countries.add(new Country("CN", "China"));
-        countries.add(new Country("IN", "India"));
         countries.add(new Country("BR", "Brazil"));
         return countries;
     }

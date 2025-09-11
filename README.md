@@ -31,14 +31,11 @@ cd fe
 npm install
 npm start
 ```
-The frontend will run on http://localhost:3000
-
 ### Backend Setup
 ```bash
 cd be
 ./mvnw spring-boot:run
 ```
-The backend will run on http://localhost:8080
 
 ## Environment Configuration
 

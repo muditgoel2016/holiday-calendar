@@ -16,15 +16,17 @@ const MonthView = ({ holidays = [], view = 'month', onViewChange, currentDate, o
     }
   }, [currentDate]);
   
-  const holidayEvents = holidays.map(holiday => ({
+const holidayEvents = holidays.map(holiday => {
+  const dateOnly = holiday.date.split('T')[0]; // Extract date part only
+  return {
     id: holiday.id,
     title: holiday.name,
-    start: new Date(holiday.date),
-    end: new Date(holiday.date),
+    start: new Date(dateOnly),
+    end: new Date(dateOnly),
     allDay: true,
     resource: holiday.type || 'holiday'
-  }));
-
+  };
+});
   const handleNavigate = useCallback(newDate => {
     setDate(newDate);
     if (onDateChange) {
@@ -45,14 +47,24 @@ const MonthView = ({ holidays = [], view = 'month', onViewChange, currentDate, o
   const dayPropGetter = (date) => {
     const weekStart = moment(date).startOf('week');
     const weekEnd = moment(date).endOf('week');
-    const holidaysInWeek = holidays.filter(h => {
-      const holidayDate = moment(h.date);
-      return holidayDate.isSameOrAfter(weekStart, 'day') && holidayDate.isSameOrBefore(weekEnd, 'day');
-    });
+  const holidaysInWeek = holidays.filter(h => {
+    const dateOnly = h.date.split('T')[0]; // Extract date part only
+    const holidayDate = moment(dateOnly);
+    return holidayDate.isSameOrAfter(weekStart, 'day') && holidayDate.isSameOrBefore(weekEnd, 'day');
+  });
+const uniqueHolidaysInWeek = holidaysInWeek.filter((holiday, index, arr) => 
+    arr.findIndex(h => new Date(h.date).toDateString() === new Date(holiday.date).toDateString()) === index
+);
     let className = '';
-    if (holidaysInWeek.length === 1) {
+    for (let holiday of uniqueHolidaysInWeek) {
+      if (holiday.type === 'public') {
+        className = 'calendar-day--red';
+        break;
+      }
+    }
+    if (uniqueHolidaysInWeek.length === 1) {
       className = 'calendar-day--light-green';
-    } else if (holidaysInWeek.length > 1) {
+    } else if (uniqueHolidaysInWeek.length > 1) {
       className = 'calendar-day--dark-green';
     }
     return {

@@ -8,7 +8,7 @@ const CalendarToolbar = ({
   onNavigate, 
   onToday,
   isQuarterly = false,
-  country = 'USA',
+  country = 'IN',
   onCountryChange
 }) => {
   const handlePrev = () => {

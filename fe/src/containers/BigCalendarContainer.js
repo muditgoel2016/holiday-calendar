@@ -11,7 +11,7 @@ const BigCalendarContainer = () => {
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState('month');
   const [currentDate, setCurrentDate] = useState(new Date());
-  const [country, setCountry] = useState('US'); 
+  const [country, setCountry] = useState('IN'); 
   
   useEffect(() => {
     const fetchHolidaysDynamic = async () => {
